@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stallions Research</title>
+  <meta name="description" content="We apply fundamental research to discover onchain opportunities where value accrues.">
+  <meta property="og:title" content="Stallions Research">
+  <meta property="og:description" content="We apply fundamental research to discover onchain opportunities where value accrues.">
+  <meta name="theme-color" content="#fafafa">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --ink: #000;
+      --muted: #9a9a9a;
+      --pad: clamp(16px, 5.8vw, 97px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px var(--pad);
+      padding-top: max(16px, env(safe-area-inset-top));
+    }
+    .logo {
+      width: 56px; height: 56px;
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 17px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav { display: flex; align-items: center; gap: 28px; }
+    .link { font-size: 19px; color: var(--ink); text-decoration: none; }
+    .link[aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 19px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      transition: opacity .15s ease;
+    }
+    .btn:hover { opacity: .82; }
+    .btn-lg { padding: 18px 23px; font-size: 22px; border-radius: 16px; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 var(--pad) 8vh;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(36px, 7vw, 66px);
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0 0 20px;
+    }
+    p {
+      font-size: clamp(17px, 2.5vw, 28px);
+      line-height: 1.25;
+      max-width: 22em;
+      margin: 0 0 28px;
+    }
+    @media (max-width: 640px) {
+      .link { display: none; }       /* disabled links hidden on small screens */
+      .logo { width: 48px; height: 48px; }
+      .btn { font-size: 17px; padding: 12px 16px; }
+      .btn-lg { font-size: 19px; padding: 16px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/" aria-label="Stallions Research home">St.</a>
+    <nav aria-label="Main">
+      <span class="link" aria-disabled="true" title="Coming soon">Research</span>
+      <span class="link" aria-disabled="true" title="Coming soon">Watchlist</span>
+      <span class="link" aria-disabled="true" title="Coming soon">Position</span>
+      <a class="btn" href="https://join.stallionsresearch.com">Membership</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Stallions Research</h1>
+    <p>We apply fundamental research to discover onchain opportunities where value accrues</p>
+    <a class="btn btn-lg" href="https://join.stallionsresearch.com">Membership</a>
+  </main>
+</body>
+</html>
