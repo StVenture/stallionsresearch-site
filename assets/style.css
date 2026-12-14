@@ -16,8 +16,8 @@ body {
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 140vh;
+  min-height: 140dvh;
 }
 site-header, site-footer { display: block; }
 main { flex: 1; }
@@ -30,7 +30,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   padding-top: max(16px, env(safe-area-inset-top));
 }
 .logo {
-  width: 56px; height: 56px;
+  width: 32px; height: 32px;
   border: 1px solid var(--ink); border-radius: 12px;
   display: grid; place-items: center;
   font-family: "Playfair Display", Georgia, serif; font-size: 17px;
