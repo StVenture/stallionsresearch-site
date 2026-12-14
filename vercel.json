@@ -1,3 +1,6 @@
+
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist"
 }
