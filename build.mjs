@@ -18,9 +18,13 @@ marked.use({ renderer: { link(href, title, text) {
 
 // ---- static files ----
 fs.rmSync(OUT, { recursive: true, force: true });
+// Copy everything at the repo root that is part of the site (index.html, terms.html, logoweb.png, assets/, ...).
+const SKIP = new Set(["node_modules", "dist", "content", "build.mjs", "package.json", "package-lock.json", "vercel.json", "README.md"]);
+for (const f of fs.readdirSync(".")) {
+  if (SKIP.has(f) || f.startsWith(".")) continue;
+  fs.cpSync(f, path.join(OUT, f), { recursive: true });
+}
 fs.mkdirSync(path.join(OUT, "research"), { recursive: true });
-for (const f of ["index.html", "terms.html"]) fs.copyFileSync(f, path.join(OUT, f));
-fs.cpSync("assets", path.join(OUT, "assets"), { recursive: true });
 
 // ---- read posts ----
 function parse(file) {
@@ -59,6 +63,8 @@ const page = ({ title, desc, url, image, inner }) => `<!DOCTYPE html>
   <meta property="og:type" content="article">
   ${image ? `<meta property="og:image" content="${SITE}${image}">\n  <meta name="twitter:card" content="summary_large_image">` : ""}
   <meta name="theme-color" content="#fafafa">
+  <link rel="icon" href="/logoweb.png">
+  <link rel="apple-touch-icon" href="/logoweb.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
