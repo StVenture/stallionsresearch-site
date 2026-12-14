@@ -10,10 +10,6 @@ const NAV = [
   { label: "Position",  href: null },
 ];
 
-const FOOTER_LINKS = [
-  { label: "Terms & Privacy", href: "/terms" },
-];
-
 class SiteHeader extends HTMLElement {
   connectedCallback() {
     const links = NAV.map(n => n.href
@@ -37,7 +33,6 @@ class SiteFooter extends HTMLElement {
     this.innerHTML = `
       <footer class="site-footer">
         <span>© ${new Date().getFullYear()} Stallions Research</span>
-        ${links}
       </footer>`;
   }
 }
