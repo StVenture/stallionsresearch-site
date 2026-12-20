@@ -3,16 +3,12 @@
 
 const JOIN_URL = "https://join.stallionsresearch.com";
 
-// Nav links. Set href to a path (e.g. "/research") to enable one; null = disabled.
+// Header nav. Set href to a path (e.g. "/watchlist") to enable one; null = disabled.
 const NAV = [
-  { label: "Research",  href: "/research" },
-  { label: "Watchlist", href: null },
-  { label: "Position",  href: null },
+  { label: "Research",    href: "/research" },
+  { label: "Performance", href: "/#performance" },
 ];
 
-const FOOTER_LINKS = [
-  { label: "Terms & Privacy", href: "/terms" },
-];
 
 class SiteHeader extends HTMLElement {
   connectedCallback() {
@@ -25,7 +21,9 @@ class SiteHeader extends HTMLElement {
 
     this.innerHTML = `
       <header class="site-header">
-        <a class="logo" href="/" aria-label="Stallions Research home">St.</a>
+        <a class="brand" href="/" aria-label="Stallions Research home">
+          <span class="logo">St.</span>
+        </a>
         <nav class="site-nav" aria-label="Main">
           <div class="nav-links" id="nav-links">${links}</div>
           <a class="btn" href="${JOIN_URL}">Membership</a>
@@ -42,6 +40,7 @@ class SiteHeader extends HTMLElement {
       btn.setAttribute("aria-expanded", String(open));
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     };
+    this.querySelectorAll(".nav-link").forEach(a => a.addEventListener("click", () => setOpen(false)));
     btn.addEventListener("click", () => setOpen(!header.classList.contains("open")));
     document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
     document.addEventListener("click", e => { if (!header.contains(e.target)) setOpen(false); });
@@ -51,11 +50,10 @@ class SiteHeader extends HTMLElement {
 
 class SiteFooter extends HTMLElement {
   connectedCallback() {
-    const links = FOOTER_LINKS.map(l => `<a href="${l.href}">${l.label}</a>`).join("");
     this.innerHTML = `
       <footer class="site-footer">
         <span>© ${new Date().getFullYear()} Stallions Research</span>
-        ${links}
+        <a href="/terms">Terms &amp; Privacy</a>
       </footer>`;
   }
 }
