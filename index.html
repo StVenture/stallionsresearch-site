@@ -12,22 +12,75 @@
   <link rel="apple-touch-icon" href="/logoweb.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/home.css">
   <script src="/assets/site.js"></script>
-  <style>
-    main { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--pad) 8vh; }
-    h1 { font-weight: 400; font-size: 48px; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 20px; }
-    p { font-size: 24px; line-height: 1.25; max-width: 30em; margin: 0 0 28px; }
-  </style>
 </head>
 <body>
   <site-header></site-header>
 
   <main>
-    <h1>Stallions Research</h1>
-    <p>We apply fundamental research to discover onchain opportunities where value aligns.</p>
-    <a class="btn btn-lg" href="https://join.stallionsresearch.com">Membership</a>
+    <section class="hero">
+      <h1>Stallions Research</h1>
+      <p>We apply fundamental research to discover onchain opportunities where value aligns.</p>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What do you get</h2>
+        <p class="lead">Stallions research subscription comes along with transparent play logs, and telegram group access</p>
+        <div class="features">
+          <div>
+            <h3>Office</h3>
+            <p>Where we share research on projects we deem interesting, along with position, and market updates.</p>
+          </div>
+          <div>
+            <h3>General</h3>
+            <p>Section to communicate findings, events, and held discussions</p>
+          </div>
+          <div>
+            <h3>Scans</h3>
+            <p>Our members part take in hunting for onchain opportunities they deem interesting, they share those findings here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="performance">
+      <div class="container">
+        <h2>Performance</h2>
+        <p class="lead">We believe signal &amp; transparency on performance beats noise in the market.</p>
+        <div class="stats">
+          <div class="stat"><strong>68%</strong><span>Win Rate</span></div>
+          <div class="stat"><strong>225%</strong><span>Avg Performance</span></div>
+        </div>
+        <p class="fineprint">Past performance is not indicative of future results.</p>
+
+        <!-- Testimonials: replace each href="#" with the link to the original message/post. -->
+        <div class="quotes">
+          <a class="quote" href="#" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/avatars/t1.jpg" alt="" width="32" height="32"><span>“Getting into your group may have been my best decision”</span>
+          </a>
+          <a class="quote" href="#" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/avatars/t2.jpg" alt="" width="32" height="32"><span>“Have to say your trade execution is stellar. unemotinal and logical. great stuff”</span>
+          </a>
+          <a class="quote" href="#" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/avatars/t3.jpg" alt="" width="32" height="32"><span>“Great work on the channel, I feel like a fool not monetizing on it earlier”</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div>
+          <h2>How to join?</h2>
+          <p>Gain access to our research and telegram group by acquiring our membership</p>
+        </div>
+        <a class="btn btn-lg btn-light" href="https://join.stallionsresearch.com">Membership</a>
+      </div>
+    </section>
   </main>
 
   <site-footer></site-footer>
