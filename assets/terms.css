@@ -1,0 +1,16 @@
+/* Terms & Privacy */
+.legal { padding-top: 80px; padding-bottom: 112px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; align-items: start; }
+.toc { position: sticky; top: 96px; display: flex; flex-direction: column; }
+.toc a { padding: 7px 0; font-size: 14px; color: var(--text-muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+.toc .group { margin: 20px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.toc .group:first-child { margin-top: 0; }
+.doc { max-width: 720px; }
+.doc > p:first-child { font-size: 18px; line-height: 1.6; }
+.doc h2 { margin: 56px 0 8px; font-weight: 500; font-size: 30px; letter-spacing: -.035em; scroll-margin-top: 96px; }
+.doc h3 { margin: 32px 0 8px; font-weight: 500; font-size: 19px; letter-spacing: -.02em; scroll-margin-top: 96px; }
+.doc p, .doc li { font-size: 16px; line-height: 1.7; color: #404040; margin: 0 0 12px; }
+.doc strong { color: var(--ink); font-weight: 600; }
+.doc ul { padding-left: 22px; margin: 0 0 12px; }
+.doc a { color: var(--accent); text-underline-offset: 3px; }
+@media (max-width: 900px) { .legal { grid-template-columns: 1fr; gap: 0; padding-top: 48px; } .toc { display: none; } }
