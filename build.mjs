@@ -67,7 +67,7 @@ const page = ({ title, desc, url, image, inner }) => `<!DOCTYPE html>
   <link rel="apple-touch-icon" href="/logoweb.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/research.css">
   <script src="/assets/site.js"></script>
@@ -101,11 +101,24 @@ fs.writeFileSync(path.join(OUT, "research", "index.html"), page({
   desc: "Fundamental research on onchain opportunities where value accrues.",
   url: "/research",
   image: posts[0]?.thumbnail ? assetUrl(posts[0], posts[0].thumbnail) : null,
-  inner: `<main class="research">
-    <h1>Research</h1>
-    <p class="lede">Free reports are open to everyone. Member reports are for active members.</p>
+  inner: `<section class="page-hero">
+    <div class="txt">
+      <h1>Research</h1>
+      <p>Free reports are open to everyone. Member reports are for active members.</p>
+    </div>
+    <img class="art" src="/assets/art/skyline-inner.svg" alt="" width="1440" height="420">
+  </section>
+  <main class="research wrap">
     ${posts.length ? `<div class="grid">${cards}\n    </div>` : `<p class="empty">No reports yet.</p>`}
-  </main>`,
+  </main>
+  <section class="band">
+    <div class="txt">
+      <h2>How to join?</h2>
+      <p>Gain access to our research and telegram group by acquiring our membership</p>
+      <a class="btn btn-lg btn-light" href="${JOIN_URL}">Membership <span aria-hidden="true">→</span></a>
+    </div>
+    <img class="art" src="/assets/art/skyline-join.svg" alt="" width="1440" height="420">
+  </section>`,
 }));
 
 // ---- articles ----
